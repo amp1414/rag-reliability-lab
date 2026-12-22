@@ -1,0 +1,3 @@
+# Optional Phase 1 / Milestone A CPU-only semantic overlap screen.
+# Does not require installing a CUDA-enabled PyTorch stack.
+fastembed>=0.9,<1.0
