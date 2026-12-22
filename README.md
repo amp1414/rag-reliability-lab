@@ -1,5 +1,7 @@
 # RAG Reliability Lab
 
+[![CI](https://github.com/amp1414/rag-reliability-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/amp1414/rag-reliability-lab/actions/workflows/ci.yml)
+
 **Evidence-groundedness verification using SmolLM3-3B, QLoRA, and RAGTruth.**
 
 This repository contains the Python research pipeline used to audit RAGTruth's question-answering examples, establish zero-shot baselines, fine-tune a lightweight evidence-groundedness verifier, and evaluate it on an untouched held-out test split. A minimal LangChain/LangGraph RAG integration is the next phase; **it is not yet implemented**.
