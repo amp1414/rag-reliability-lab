@@ -1,8 +1,12 @@
 # RAG Reliability Lab
 
+[![CI](https://github.com/amp1414/rag-reliability-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/amp1414/rag-reliability-lab/actions/workflows/ci.yml)
+
 **Evidence-groundedness verification using SmolLM3-3B, QLoRA, and RAGTruth.**
 
 This repository contains the Python research pipeline used to audit RAGTruth's question-answering examples, establish zero-shot baselines, fine-tune a lightweight evidence-groundedness verifier, and evaluate it on an untouched held-out test split. A minimal LangChain/LangGraph RAG integration is the next phase; **it is not yet implemented**.
+
+Given a question, retrieved evidence, and a candidate answer, the verifier predicts `SUPPORTED` or `UNSUPPORTED`. The goal is to catch answers that go beyond their evidence, even when they sound plausible.
 
 **Published LoRA adapter and full model card:** [amp1414/ragtruth-smollm3-3b-qlora](https://huggingface.co/amp1414/ragtruth-smollm3-3b-qlora)
 
@@ -21,6 +25,8 @@ All results below use the same **900 original RAGTruth QA test responses from 15
 For the trained model: **117** unsupported answers correctly flagged, **43** unsupported answers missed, **48** supported answers incorrectly flagged, and **692** supported answers correctly accepted. The gain in macro-F1 over the matched NF4 control was **+0.2956**; the exploratory 95% paired source-cluster bootstrap interval was **[+0.2437, +0.3429]** (2,000 resamples of 150 source groups).
 
 These results characterize a **binary evidence-support classifier**, not a factuality guarantee. Supported answers can still be incomplete or unhelpful. They do not establish generalization to arbitrary documents, live RAG systems, or other domains.
+
+Macro-F1 weights the two classes equally; accuracy alone can hide missed unsupported answers (740 of 900 test answers are supported). Unsupported recall measures how many unsupported answers were caught; precision measures how many flagged answers were actually unsupported. Invalid outputs count as errors. See [reproducibility and result provenance](docs/REPRODUCIBILITY.md) for the recorded sources, protocol, and reproduction limits.
 
 ## What was built
 
@@ -44,30 +50,38 @@ These results characterize a **binary evidence-support classifier**, not a factu
 - Task: classify whether a candidate answer is fully supported by supplied question/evidence, not by outside knowledge. The SFT loss is restricted to the label completion.
 - Reliability: evidence-source grouping and filtered overlap candidates reduce known leakage risks but do **not** prove no possible semantic overlap.
 
+**Why QLoRA?** A frozen 4-bit backbone plus small trainable adapters makes adaptation practical on the project's RTX 4070 Laptop GPU. Completion-only loss teaches the two-label task while gradient accumulation and checkpointing control memory use. Comparing against the same NF4 backbone separates the adapter's training effect from quantization differences; full-model fine-tuning was not benchmarked.
+
 ## Repository contents
 
 - `scripts/`: dataset auditing, baseline inference, QLoRA training/evaluation, experiment locking, error analysis, and held-out comparison.
 - `tests/`: offline regression tests for the evaluation pipeline and its safeguards.
+- `.github/workflows/ci.yml`: Python 3.11 CPU tests on pushes and pull requests.
+- `requirements-test.txt`: minimal, directly pinned offline test dependencies.
 - `requirements-*.txt`: dependency records for different stages. `requirements-audit-lock.txt`, if retained locally, represents one original environment snapshot and is not a cross-platform installation guarantee.
+- `docs/REPRODUCIBILITY.md`: verified commands, experiment dependencies, and missing artifacts.
 - `docs/PUBLISH_CHECKLIST.md`: repository-publishing and secret-handling safeguards.
 
 **Intentionally not in Git:** `.env` files, raw or processed data, saved predictions and reports under `results/`, virtual environments, model weights, and generated archives. Model weights are distributed separately via Hugging Face Hub; private or non-redistributable data must not be committed. Public summary numbers are recorded above.
 
 ## Local development
 
-Use Python 3.11. GPU training was performed on Windows with an NVIDIA RTX 4070 Laptop GPU, CUDA-enabled PyTorch, `transformers`, `peft`, `bitsandbytes`, and `accelerate`. Reproducing GPU training requires a compatible PyTorch/CUDA installation; the original local environment used PyTorch `2.11.0+cu128` and Transformers `5.22.2`.
+Use Python 3.11 in a fresh checkout. The tests need no model weights, datasets, API keys, Hugging Face login, or GPU. Install CPU-only PyTorch before the test requirements to avoid downloading CUDA dependencies. Package installation needs internet access; the tests run offline.
 
 ```powershell
 python -m venv .venv
 & ".\.venv\Scripts\Activate.ps1"
-python -m pip install -r requirements-audit.txt
-python -m pip install -r requirements-qlora.txt
+python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements-test.txt
+python -m pip check
 python -m pytest -q
 ```
 
-**Reproduction caveat:** The full experiments require downloading the original RAGTruth inputs and reconstructing the audited source-safe split and human-reviewed overlap decisions. The repository does not include the local `data/` and `results/` directories. Not every experiment can be rerun end-to-end with only the commands above. The public model card contains additional model and inference details.
+On Linux, activate the environment with `source .venv/bin/activate`; the remaining commands are the same. Keep this CPU test environment separate from an existing GPU research environment.
 
-The user-verified development environment ran **116 tests successfully** before the GitHub publishing preparation. No training was rerun or test metrics recomputed by this README update.
+The suite contains **116 offline regression tests**, including split integrity, label parsing, completion-only masking, paired comparisons, and experiment-lock guards. These checks validate pipeline behavior on synthetic fixtures; they do not reproduce model performance or test the installed Transformers training API end-to-end.
+
+**Reproduction boundary:** You can run the tests and regenerate the initial audit from pinned public inputs. The exact trained experiment additionally requires unpublished human-reviewed overlap decisions, filtered manifests, predictions, and the experiment lock. Follow [the reproduction guide](docs/REPRODUCIBILITY.md) for commands and prerequisites. GPU training originally used Windows, PyTorch `2.11.0+cu128`, and Transformers `5.22.2`; the CPU test setup is not a training environment.
 
 ## Limitations and roadmap
 
@@ -75,10 +89,12 @@ The verifier misses some unsupported answers and can falsely reject supported an
 
 Next: implement a small LangChain RAG application with a separate QLoRA verification stage, compare with a trusted external faithfulness evaluator under matched inputs, and measure practical answer coverage, false alarms, unsupported-answer misses, and latency. No multi-agent architecture or cloud deployment is planned for the initial version.
 
-## Attribution
+## License and attribution
+
+Original project source code is licensed under the [Apache License 2.0](LICENSE). Copyright 2026 amp1414.
 
 - [RAGTruth](https://github.com/ParticleMedia/RAGTruth) — original benchmark and annotations (consult its license and dataset terms).
 - [HuggingFaceTB/SmolLM3-3B](https://huggingface.co/HuggingFaceTB/SmolLM3-3B) — pretrained model (Apache-2.0).
 - [Published project adapter](https://huggingface.co/amp1414/ragtruth-smollm3-3b-qlora) — the adapter's Hub repository declares Apache-2.0.
 
-The code repository's license should be declared separately; the adapter's license does not automatically license this code.
+This source-code license does not relicense upstream models, datasets, or dependencies. Their own licenses, notices, and conditions apply. RAGTruth records and source passages are not distributed here; consult the upstream project and underlying data sources before use or redistribution.

@@ -1,0 +1,5 @@
+# Offline tests only; no datasets, Transformers, PEFT, or model downloads.
+# Install the CPU torch wheel first (see README) to avoid CUDA dependencies.
+pytest==9.2.0
+numpy==2.4.6
+torch==2.11.0
