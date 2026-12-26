@@ -2,8 +2,8 @@
 
 Runs each case in a new process (slow but avoids touching frozen research code).
 Usage:
-    python app/evaluate_verifier_pilot.py --check
-    python app/evaluate_verifier_pilot.py
+    python eval/scripts/evaluate_verifier_pilot.py --check
+    python eval/scripts/evaluate_verifier_pilot.py
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from collections import Counter
 from pathlib import Path
 from time import perf_counter
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATASET = ROOT / "eval" / "milestone_e" / "verifier_pilot_v1.json"
 REPORT = ROOT / "results" / "milestone_e" / "verifier_pilot_v1_report.json"
 GPU_PYTHON = ROOT / ".venv" / "Scripts" / "python.exe"

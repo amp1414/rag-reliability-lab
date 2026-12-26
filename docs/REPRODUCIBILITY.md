@@ -1,6 +1,6 @@
 # Reproducibility
 
-This repository publishes the code and offline tests for completed milestones A–D. The [adapter and model card](https://huggingface.co/amp1414/ragtruth-smollm3-3b-qlora) are published separately. Milestone E, the RAG application, is planned.
+This repository publishes the code and offline tests for completed milestones A–D. The [adapter and model card](https://huggingface.co/amp1414/ragtruth-smollm3-3b-qlora) are published separately. The [Milestone E local prototype](MILESTONE_E.md) uses separate application and GPU environments. Its development diagnostics depend on the indexed documentation and are separate from the held-out study.
 
 ## What a fresh checkout can reproduce
 

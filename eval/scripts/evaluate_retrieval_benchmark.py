@@ -1,6 +1,6 @@
 """E5 retrieval diagnostic: frozen source-anchored questions, no Gemini/GPU needed.
 
-Run from repository root: python app/evaluate_retrieval_benchmark.py
+Run from repository root: python eval/scripts/evaluate_retrieval_benchmark.py
 """
 from __future__ import annotations
 
@@ -8,12 +8,9 @@ import hashlib
 import json
 from pathlib import Path
 
-from langchain_core.documents import Document
-from langchain_core.vectorstores import InMemoryVectorStore
-from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_text_splitters import RecursiveCharacterTextSplitter
+import argparse
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 BENCHMARK = ROOT / "eval" / "milestone_e" / "retrieval_benchmark_v1.json"
 REPORT = ROOT / "results" / "milestone_e" / "retrieval_benchmark_v1_report.json"
 DOC_PATHS = (ROOT / "README.md", ROOT / "docs" / "REPRODUCIBILITY.md")
@@ -33,7 +30,7 @@ def main() -> None:
         raise ValueError("Duplicate questions in benchmark")
 
     originals = {}
-    docs = []
+
     source_hashes = {}
     for path in DOC_PATHS:
         source = path.relative_to(ROOT).as_posix()
@@ -41,7 +38,7 @@ def main() -> None:
         text = raw.decode("utf-8")
         originals[source] = text
         source_hashes[source] = sha256_bytes(raw)
-        docs.append(Document(page_content=text, metadata={"source": source}))
+
 
     # Validate gold anchors before retrieving anything: no silent bad labels.
     for case in cases:
@@ -54,6 +51,19 @@ def main() -> None:
         if case["anchor"].casefold() not in originals[case["source"]].casefold():
             raise ValueError(f"Gold anchor absent from source for {case['id']}")
 
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Validate anchors without embeddings")
+    if parser.parse_args().check:
+        print(f"Validated {len(cases)} retrieval anchors")
+        return
+
+    from langchain_core.documents import Document
+    from langchain_core.vectorstores import InMemoryVectorStore
+    from langchain_huggingface import HuggingFaceEmbeddings
+    from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+    docs = [Document(page_content=text, metadata={"source": source})
+            for source, text in originals.items()]
     splitter = RecursiveCharacterTextSplitter(chunk_size=700, chunk_overlap=100)
     chunks = splitter.split_documents(docs)
     embeddings = HuggingFaceEmbeddings(

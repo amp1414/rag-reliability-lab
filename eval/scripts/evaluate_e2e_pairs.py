@@ -1,8 +1,8 @@
 """Matched development run: one Gemini candidate, with/without SmolLM3 gate.
 
 Run from repository root in the Milestone E virtual environment:
-    python app/evaluate_e2e_pairs.py --check
-    python app/evaluate_e2e_pairs.py --run
+    python eval/scripts/evaluate_e2e_pairs.py --check
+    python eval/scripts/evaluate_e2e_pairs.py --run
 
 Do not score candidate correctness using SmolLM3's own prediction. Review outputs
 against their exact retrieved evidence and the question independently.
@@ -13,11 +13,12 @@ import argparse
 import hashlib
 import json
 import os
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATASET = ROOT / "eval" / "milestone_e" / "e2e_questions_v1.json"
 REPORT = ROOT / "results" / "milestone_e" / "e2e_gemini_pairs_v1.json"
 SOURCE_PATHS = [ROOT / "README.md", ROOT / "docs" / "REPRODUCIBILITY.md"]
@@ -120,7 +121,8 @@ def main() -> None:
         return
 
     # Imported only for a real run: makes --check dependency-light.
-    from rag_graph import build_rag_graph
+    sys.path.insert(0, str(ROOT))
+    from app.rag_graph import build_rag_graph
 
     graph = build_rag_graph()
     for case in pending:

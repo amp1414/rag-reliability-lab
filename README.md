@@ -4,7 +4,7 @@
 
 **Evidence-groundedness verification using SmolLM3-3B, QLoRA, and RAGTruth.**
 
-This repository contains the Python research pipeline used to audit RAGTruth's question-answering examples, establish zero-shot baselines, fine-tune a lightweight evidence-groundedness verifier, and evaluate it on an untouched held-out test split. A minimal LangChain/LangGraph RAG integration is the next phase; **it is not yet implemented**.
+This repository contains the Python research pipeline used to audit RAGTruth's question-answering examples, establish zero-shot baselines, fine-tune a lightweight evidence-groundedness verifier, and evaluate it on an untouched held-out test split. The [local LangGraph prototype](docs/MILESTONE_E.md) applies this verifier to Gemini answers about the project.
 
 Given a question, retrieved evidence, and a candidate answer, the verifier predicts `SUPPORTED` or `UNSUPPORTED`. The goal is to catch answers that go beyond their evidence, even when they sound plausible.
 
@@ -36,7 +36,7 @@ Macro-F1 weights the two classes equally; accuracy alone can hide missed unsuppo
 | B | BF16 SmolLM3 zero-shot baseline and classification metrics | Complete |
 | C | 4-bit NF4 baseline, one-epoch completion-only QLoRA SFT, and paired validation comparison | Complete |
 | D | Frozen experiment lock, validation error analysis, and final 900-example held-out comparison | Complete |
-| E | Small LangChain retrieval/generation pipeline with a separate verifier stage | Planned |
+| E | LangChain retrieval, Gemini generation, persistent GPU verification and LangGraph routing | Implemented locally |
 
 ### Data and methods
 
@@ -52,7 +52,17 @@ Macro-F1 weights the two classes equally; accuracy alone can hide missed unsuppo
 
 **Why QLoRA?** A frozen 4-bit backbone plus small trainable adapters makes adaptation practical on the project's RTX 4070 Laptop GPU. Completion-only loss teaches the two-label task while gradient accumulation and checkpointing control memory use. Comparing against the same NF4 backbone separates the adapter's training effect from quantization differences; full-model fine-tuning was not benchmarked.
 
+## Local RAG prototype
+
+Run `python app/run_rag_session.py` after [setting up the application and CUDA environments](docs/MILESTONE_E.md). LangChain retrieves six chunks from this README and the reproduction guide. Gemini drafts an answer. A single SmolLM3 worker checks each candidate against the retrieved evidence. LangGraph releases only approved answers and distinguishes rejections from verification errors.
+
+On a small development stress test, the verifier caught only **2 of 5** deliberately unsupported claims. The held-out RAGTruth scores above describe a different population and task setting.
+
 ## Repository contents
+
+- `app/` contains the graph, session runner, verifier client and worker.
+- `eval/scripts/` runs diagnostics against fixtures in `eval/milestone_e/`.
+- `examples/` contains early retrieval, generation and routing demos.
 
 - `scripts/`: dataset auditing, baseline inference, QLoRA training/evaluation, experiment locking, error analysis, and held-out comparison.
 - `tests/`: offline regression tests for the evaluation pipeline and its safeguards.
@@ -69,15 +79,15 @@ Macro-F1 weights the two classes equally; accuracy alone can hide missed unsuppo
 Use Python 3.11 in a fresh checkout. The tests need no model weights, datasets, API keys, Hugging Face login, or GPU. Install CPU-only PyTorch before the test requirements to avoid downloading CUDA dependencies. Package installation needs internet access; the tests run offline.
 
 ```powershell
-python -m venv .venv
-& ".\.venv\Scripts\Activate.ps1"
+python -m venv venv
+& ".\venv\Scripts\Activate.ps1"
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements-test.txt
 python -m pip check
 python -m pytest -q
 ```
 
-On Linux, activate the environment with `source .venv/bin/activate`; the remaining commands are the same. Keep this CPU test environment separate from an existing GPU research environment.
+On Linux, activate the environment with `source venv/bin/activate`; the remaining commands are the same. Keep this CPU test environment separate from an existing GPU research environment.
 
 The suite contains **116 offline regression tests**, including split integrity, label parsing, completion-only masking, paired comparisons, and experiment-lock guards. These checks validate pipeline behavior on synthetic fixtures; they do not reproduce model performance or test the installed Transformers training API end-to-end.
 
@@ -87,7 +97,7 @@ The suite contains **116 offline regression tests**, including split integrity, 
 
 The verifier misses some unsupported answers and can falsely reject supported answers. It is tested on a RAGTruth QA population with a particular generator/model mixture and label policy; original source labels contain annotation ambiguity and quality flags. It should initially act as a **flagging/abstention component**, not an unquestioned truth oracle.
 
-Next: implement a small LangChain RAG application with a separate QLoRA verification stage, compare with a trusted external faithfulness evaluator under matched inputs, and measure practical answer coverage, false alarms, unsupported-answer misses, and latency. No multi-agent architecture or cloud deployment is planned for the initial version.
+The local prototype has no production deployment. Numerical attribution errors and missing evidence remain open problems. See the [development results and limitations](docs/MILESTONE_E.md).
 
 ## License and attribution
 
