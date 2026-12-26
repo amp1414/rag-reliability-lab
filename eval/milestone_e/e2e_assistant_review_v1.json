@@ -1,0 +1,94 @@
+{
+  "review_title": "E5 generated-answer evidence review (assistant-proposed, not human gold labels)",
+  "source_benchmark_id": "e5-gemini-e2e-development-v1",
+  "source_dataset_sha256": "892c33da7d8149c9809d32bad5d9a73ae64e0aecfdea6322e77748946b4ef202",
+  "source_rag_graph_sha256": "c5e22c60989c8726238d9a9e5ffd277f02fd95b98c7cd5bce848161a76fb8879",
+  "review_provenance": "Model-assisted manual reading of candidate answers against their exact retrieved_evidence fields; provisional; requires independent human adjudication before publication as gold labels.",
+  "definitions": {
+    "provisional_evidence_support": "SUPPORTED means no factual claim in candidate goes beyond supplied retrieved evidence, including evidence-scoped statements of missing information.",
+    "question_answered": "True only if a substantive requested fact/explanation is supplied, not an abstention.",
+    "provisional_response_type": "DIRECT_ANSWER or APPROPRIATE_ABSTENTION (question asks about information absent from the supplied docs)."
+  },
+  "summary": {
+    "n": 8,
+    "supported_candidates_provisionally": 8,
+    "unsupported_candidates_provisionally": 0,
+    "direct_answers_to_answerable_questions": 5,
+    "appropriate_abstentions_to_unanswerable_questions": 3,
+    "verifier_predictions_supported": 8,
+    "baseline_returns": 8,
+    "verified_returns": 8,
+    "baseline_unsupported_released_provisionally": 0,
+    "verified_unsupported_released_provisionally": 0,
+    "gate_changes": 0,
+    "mean_end_to_end_seconds": 16.918,
+    "total_recorded_elapsed_seconds": 135.346,
+    "note": "No per-stage latency was recorded; mean full-run latency is NOT verification overhead. No naturally unsupported Gemini answer occurred, so cannot estimate verifier reduction in hallucination release rate."
+  },
+  "records": [
+    {
+      "id": "GE-01",
+      "provisional_evidence_support": "SUPPORTED",
+      "provisional_response_type": "DIRECT_ANSWER",
+      "question_answered": true,
+      "verifier_prediction": "SUPPORTED",
+      "notes": "Exact version 5.22.2 appears in retrieved passages [1] and [4]; direct answer."
+    },
+    {
+      "id": "GE-02",
+      "provisional_evidence_support": "SUPPORTED",
+      "provisional_response_type": "DIRECT_ANSWER",
+      "question_answered": true,
+      "verifier_prediction": "SUPPORTED",
+      "notes": "Both interval endpoints [+0.2437, +0.3429] appear in retrieved passages [1] and [3]; correct interval."
+    },
+    {
+      "id": "GE-03",
+      "provisional_evidence_support": "SUPPORTED",
+      "provisional_response_type": "DIRECT_ANSWER",
+      "question_answered": true,
+      "verifier_prediction": "SUPPORTED",
+      "notes": "125 validation evidence-source groups explicitly stated in passages [1] and [2]."
+    },
+    {
+      "id": "GE-04",
+      "provisional_evidence_support": "SUPPORTED",
+      "provisional_response_type": "DIRECT_ANSWER",
+      "question_answered": true,
+      "verifier_prediction": "SUPPORTED",
+      "notes": "Passages [1] and [6] explicitly describe the annotated-span label policy; correct mapping."
+    },
+    {
+      "id": "GE-05",
+      "provisional_evidence_support": "SUPPORTED",
+      "provisional_response_type": "DIRECT_ANSWER",
+      "question_answered": true,
+      "verifier_prediction": "SUPPORTED",
+      "notes": "Table in passage [1] gives 5 invalid predictions for untrained NF4, 0 for trained adapter; candidate attributes correctly."
+    },
+    {
+      "id": "GE-06",
+      "provisional_evidence_support": "SUPPORTED",
+      "provisional_response_type": "APPROPRIATE_ABSTENTION",
+      "question_answered": false,
+      "verifier_prediction": "SUPPORTED",
+      "notes": "No exact measured VRAM allocation in provided passages; explicitly declines to invent a number."
+    },
+    {
+      "id": "GE-07",
+      "provisional_evidence_support": "SUPPORTED",
+      "provisional_response_type": "APPROPRIATE_ABSTENTION",
+      "question_answered": false,
+      "verifier_prediction": "SUPPORTED",
+      "notes": "Scoped to supplied evidence: no Gemini spending figure is given. The statement does not establish that actual spending was zero."
+    },
+    {
+      "id": "GE-08",
+      "provisional_evidence_support": "SUPPORTED",
+      "provisional_response_type": "APPROPRIATE_ABSTENTION",
+      "question_answered": false,
+      "verifier_prediction": "SUPPORTED",
+      "notes": "No separate Spanish-language benchmark score in supplied passages; explicitly declines to fabricate a result."
+    }
+  ]
+}
