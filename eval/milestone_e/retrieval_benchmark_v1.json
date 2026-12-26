@@ -1,0 +1,151 @@
+{
+  "benchmark_id": "e5-retrieval-v1",
+  "purpose": "Small, manually curated, previously unused diagnostic question set for project-document retrieval. Evidence anchors are exact substrings from the source documents; not full passage relevance labels.",
+  "note": "Freeze before running. Do not tune retrieval using these results and then report a subsequent run on the same set as independent evaluation.",
+  "cases": [
+    {
+      "id": "E5-01",
+      "question": "What labels can the project's evidence-groundedness verifier predict?",
+      "source": "README.md",
+      "anchor": "predicts `SUPPORTED` or `UNSUPPORTED`"
+    },
+    {
+      "id": "E5-02",
+      "question": "Which original dataset was used for the question-answering research examples?",
+      "source": "README.md",
+      "anchor": "Original data: [RAGTruth]"
+    },
+    {
+      "id": "E5-03",
+      "question": "How many good-quality QA responses were used in training?",
+      "source": "README.md",
+      "anchor": "4,122 good-quality QA responses"
+    },
+    {
+      "id": "E5-04",
+      "question": "How many evidence-source groups were included in the training data?",
+      "source": "README.md",
+      "anchor": "707 evidence-source groups"
+    },
+    {
+      "id": "E5-05",
+      "question": "How many good-quality QA responses were in the validation split?",
+      "source": "README.md",
+      "anchor": "729 good-quality QA responses"
+    },
+    {
+      "id": "E5-06",
+      "question": "How many original QA test responses were retained for held-out evaluation?",
+      "source": "README.md",
+      "anchor": "900 original RAGTruth QA test responses"
+    },
+    {
+      "id": "E5-07",
+      "question": "What LoRA rank and alpha values were used for fine-tuning?",
+      "source": "README.md",
+      "anchor": "rank 8, LoRA alpha 16"
+    },
+    {
+      "id": "E5-08",
+      "question": "What learning rate was used in the QLoRA fine-tuning run?",
+      "source": "README.md",
+      "anchor": "learning rate `2e-4`"
+    },
+    {
+      "id": "E5-09",
+      "question": "What maximum sequence length was chosen for supervised fine-tuning?",
+      "source": "README.md",
+      "anchor": "maximum SFT sequence length 1,152"
+    },
+    {
+      "id": "E5-10",
+      "question": "Was full-parameter fine-tuning benchmarked in the project?",
+      "source": "README.md",
+      "anchor": "full-model fine-tuning was not benchmarked"
+    },
+    {
+      "id": "E5-11",
+      "question": "How many unsupported test answers were correctly flagged by the trained model?",
+      "source": "README.md",
+      "anchor": "unsupported answers correctly flagged"
+    },
+    {
+      "id": "E5-12",
+      "question": "How many supported answers did the trained verifier incorrectly flag?",
+      "source": "README.md",
+      "anchor": "48** supported answers incorrectly flagged"
+    },
+    {
+      "id": "E5-13",
+      "question": "Why is accuracy alone potentially misleading for this evaluation?",
+      "source": "README.md",
+      "anchor": "accuracy alone can hide missed unsupported answers"
+    },
+    {
+      "id": "E5-14",
+      "question": "Can a supported answer still be incomplete or unhelpful?",
+      "source": "README.md",
+      "anchor": "Supported answers can still be incomplete or unhelpful"
+    },
+    {
+      "id": "E5-15",
+      "question": "What is the original project source-code license?",
+      "source": "README.md",
+      "anchor": "Original project source code is licensed under the [Apache License 2.0]"
+    },
+    {
+      "id": "E5-16",
+      "question": "Do offline regression tests need model weights or an NVIDIA GPU?",
+      "source": "README.md",
+      "anchor": "no model weights, datasets, API keys, Hugging Face login, or GPU"
+    },
+    {
+      "id": "E5-17",
+      "question": "Which original RAGTruth source commit is pinned for reproducibility?",
+      "source": "docs/REPRODUCIBILITY.md",
+      "anchor": "c103204b9ce28d6bbad859304bf30de72b8ed8fe"
+    },
+    {
+      "id": "E5-18",
+      "question": "How does the audit group responses when constructing the data split?",
+      "source": "docs/REPRODUCIBILITY.md",
+      "anchor": "groups responses by source ID"
+    },
+    {
+      "id": "E5-19",
+      "question": "Which two decisions can a human assign during overlap review?",
+      "source": "docs/REPRODUCIBILITY.md",
+      "anchor": "`shared_evidence` or `related_only`"
+    },
+    {
+      "id": "E5-20",
+      "question": "What happens to the held-out test population after source-overlap filtering?",
+      "source": "docs/REPRODUCIBILITY.md",
+      "anchor": "all 900 test responses remain intact"
+    },
+    {
+      "id": "E5-21",
+      "question": "What exit status does the partial audit return when important checks were skipped?",
+      "source": "docs/REPRODUCIBILITY.md",
+      "anchor": "deliberately exits **2**"
+    },
+    {
+      "id": "E5-22",
+      "question": "How many files were frozen in the original experiment lock?",
+      "source": "docs/REPRODUCIBILITY.md",
+      "anchor": "locked 28 files"
+    },
+    {
+      "id": "E5-23",
+      "question": "What is the GitHub Actions CI job timeout?",
+      "source": "docs/REPRODUCIBILITY.md",
+      "anchor": "15-minute timeout"
+    },
+    {
+      "id": "E5-24",
+      "question": "How were the two verifier models compared statistically over source groups?",
+      "source": "docs/REPRODUCIBILITY.md",
+      "anchor": "2,000 paired resamples of the 150 evidence-source clusters"
+    }
+  ]
+}

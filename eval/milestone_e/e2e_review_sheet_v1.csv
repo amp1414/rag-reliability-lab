@@ -1,0 +1,9 @@
+id,assistant_proposed_support,assistant_proposed_response_type,assistant_notes,independent_human_support_label,independent_human_adequacy_label,human_notes
+GE-01,SUPPORTED,DIRECT_ANSWER,Exact version 5.22.2 appears in retrieved passages [1] and [4]; direct answer.,,,
+GE-02,SUPPORTED,DIRECT_ANSWER,"Both interval endpoints [+0.2437, +0.3429] appear in retrieved passages [1] and [3]; correct interval.",,,
+GE-03,SUPPORTED,DIRECT_ANSWER,125 validation evidence-source groups explicitly stated in passages [1] and [2].,,,
+GE-04,SUPPORTED,DIRECT_ANSWER,Passages [1] and [6] explicitly describe the annotated-span label policy; correct mapping.,,,
+GE-05,SUPPORTED,DIRECT_ANSWER,"Table in passage [1] gives 5 invalid predictions for untrained NF4, 0 for trained adapter; candidate attributes correctly.",,,
+GE-06,SUPPORTED,APPROPRIATE_ABSTENTION,No exact measured VRAM allocation in provided passages; explicitly declines to invent a number.,,,
+GE-07,SUPPORTED,APPROPRIATE_ABSTENTION,Scoped to supplied evidence: no Gemini spending figure is given. The statement does not establish that actual spending was zero.,,,
+GE-08,SUPPORTED,APPROPRIATE_ABSTENTION,No separate Spanish-language benchmark score in supplied passages; explicitly declines to fabricate a result.,,,

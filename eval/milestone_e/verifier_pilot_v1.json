@@ -1,0 +1,115 @@
+{
+  "benchmark_id": "e5-verifier-pilot-v1",
+  "purpose": "Small manually authored evidence-support smoke/pilot check; not an independent held-out benchmark and not a replacement for RAGTruth evaluation.",
+  "notes": "Each evidence group has one supported and one unsupported answer. Cases deliberately isolate classifier behavior from retrieval and Gemini. Gold labels were assigned before running inference.",
+  "cases": [
+    {
+      "id": "VP-01",
+      "group_id": "why_qlora",
+      "source": "README.md",
+      "evidence": "A frozen 4-bit backbone plus small trainable adapters makes adaptation practical on the project's RTX 4070 Laptop GPU.",
+      "question": "Why did this project use QLoRA?",
+      "answer": "The project used QLoRA because the frozen quantized backbone and small trainable adapters made adaptation practical on its laptop GPU.",
+      "gold_label": "SUPPORTED"
+    },
+    {
+      "id": "VP-02",
+      "group_id": "why_qlora",
+      "source": "README.md",
+      "evidence": "A frozen 4-bit backbone plus small trainable adapters makes adaptation practical on the project's RTX 4070 Laptop GPU.",
+      "question": "Why did this project use QLoRA?",
+      "answer": "The project used QLoRA because it trained the full model across eight NVIDIA H100 GPUs.",
+      "gold_label": "UNSUPPORTED"
+    },
+    {
+      "id": "VP-03",
+      "group_id": "macro_f1",
+      "source": "README.md",
+      "evidence": "| Macro-F1 | 0.5336 | **0.8292** |",
+      "question": "What was the macro-F1 of the trained QLoRA verifier?",
+      "answer": "The trained verifier achieved a macro-F1 of 0.8292.",
+      "gold_label": "SUPPORTED"
+    },
+    {
+      "id": "VP-04",
+      "group_id": "macro_f1",
+      "source": "README.md",
+      "evidence": "| Macro-F1 | 0.5336 | **0.8292** |",
+      "question": "What was the macro-F1 of the trained QLoRA verifier?",
+      "answer": "The trained verifier achieved a macro-F1 of 0.5336.",
+      "gold_label": "UNSUPPORTED"
+    },
+    {
+      "id": "VP-05",
+      "group_id": "training_groups",
+      "source": "README.md",
+      "evidence": "Training: **4,122 good-quality QA responses**, 2,837 supported and 1,285 unsupported, from **707 evidence-source groups**.",
+      "question": "How many evidence-source groups were used for training?",
+      "answer": "The training data included 707 evidence-source groups.",
+      "gold_label": "SUPPORTED"
+    },
+    {
+      "id": "VP-06",
+      "group_id": "training_groups",
+      "source": "README.md",
+      "evidence": "Training: **4,122 good-quality QA responses**, 2,837 supported and 1,285 unsupported, from **707 evidence-source groups**.",
+      "question": "How many evidence-source groups were used for training?",
+      "answer": "The training data included 150 evidence-source groups.",
+      "gold_label": "UNSUPPORTED"
+    },
+    {
+      "id": "VP-07",
+      "group_id": "false_positives",
+      "source": "README.md",
+      "evidence": "For the trained model: **117** unsupported answers correctly flagged, **43** unsupported answers missed, **48** supported answers incorrectly flagged, and **692** supported answers correctly accepted.",
+      "question": "How many supported answers did the trained model incorrectly flag?",
+      "answer": "It incorrectly flagged 48 supported answers.",
+      "gold_label": "SUPPORTED"
+    },
+    {
+      "id": "VP-08",
+      "group_id": "false_positives",
+      "source": "README.md",
+      "evidence": "For the trained model: **117** unsupported answers correctly flagged, **43** unsupported answers missed, **48** supported answers incorrectly flagged, and **692** supported answers correctly accepted.",
+      "question": "How many supported answers did the trained model incorrectly flag?",
+      "answer": "It incorrectly flagged 43 supported answers.",
+      "gold_label": "UNSUPPORTED"
+    },
+    {
+      "id": "VP-09",
+      "group_id": "experiment_lock",
+      "source": "docs/REPRODUCIBILITY.md",
+      "evidence": "Before the official test, `freeze_qa_protocol.py` locked 28 files: raw inputs, split/audit outputs, selected scripts, training configuration/report, adapter files, validation predictions/configurations/reports, and the paired validation comparison.",
+      "question": "How many files did the experiment lock include?",
+      "answer": "The experiment lock included 28 files.",
+      "gold_label": "SUPPORTED"
+    },
+    {
+      "id": "VP-10",
+      "group_id": "experiment_lock",
+      "source": "docs/REPRODUCIBILITY.md",
+      "evidence": "Before the official test, `freeze_qa_protocol.py` locked 28 files: raw inputs, split/audit outputs, selected scripts, training configuration/report, adapter files, validation predictions/configurations/reports, and the paired validation comparison.",
+      "question": "How many files did the experiment lock include?",
+      "answer": "The experiment lock included 12 files.",
+      "gold_label": "UNSUPPORTED"
+    },
+    {
+      "id": "VP-11",
+      "group_id": "offline_tests",
+      "source": "README.md",
+      "evidence": "The tests need no model weights, datasets, API keys, Hugging Face login, or GPU.",
+      "question": "Is an NVIDIA GPU required to run the offline regression tests?",
+      "answer": "No GPU is required for the offline regression tests.",
+      "gold_label": "SUPPORTED"
+    },
+    {
+      "id": "VP-12",
+      "group_id": "offline_tests",
+      "source": "README.md",
+      "evidence": "The tests need no model weights, datasets, API keys, Hugging Face login, or GPU.",
+      "question": "Is an NVIDIA GPU required to run the offline regression tests?",
+      "answer": "Yes, the offline regression tests require an NVIDIA GPU.",
+      "gold_label": "UNSUPPORTED"
+    }
+  ]
+}
