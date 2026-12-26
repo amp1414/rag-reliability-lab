@@ -14,7 +14,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 INPUT = ROOT / "results" / "milestone_e" / "e2e_gemini_pairs_v1.json"
 OUTPUT = ROOT / "results" / "milestone_e" / "e2e_matched_stress_v1_report.json"
 EXPECTED_BENCHMARK_ID = "e5-gemini-e2e-development-v1"

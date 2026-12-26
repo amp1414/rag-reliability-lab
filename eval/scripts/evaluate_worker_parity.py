@@ -14,7 +14,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 STRESS_REPORT = ROOT / "results/milestone_e/e2e_matched_stress_v1_report.json"
 OUTPUT = ROOT / "results/milestone_e/worker_parity_v1_report.json"
 LOG = ROOT / "results/milestone_e/worker_parity_v1_stderr.log"
