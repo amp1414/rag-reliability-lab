@@ -10,6 +10,8 @@ Given a question, retrieved evidence, and a candidate answer, the verifier predi
 
 **Published LoRA adapter and full model card:** [amp1414/ragtruth-smollm3-3b-qlora](https://huggingface.co/amp1414/ragtruth-smollm3-3b-qlora)
 
+[Training guide](docs/TRAINING.md) | [Fine-tuning code](scripts/train_qlora.py) | [Held-out metrics](reports/heldout_summary.json) | [LangGraph application](app/rag_graph.py) | [Development results](reports/milestone_e_summary.json) | [Setup](#local-development) | [Reproducibility](docs/REPRODUCIBILITY.md) | [Limitations](#limitations-and-roadmap)
+
 ## Results: final held-out QA test
 
 All results below use the same **900 original RAGTruth QA test responses from 150 evidence-source groups**. The LoRA adapter and evaluation settings were fixed before the official test evaluation.
@@ -57,6 +59,8 @@ Macro-F1 weights the two classes equally; accuracy alone can hide missed unsuppo
 Run `python app/run_rag_session.py` after [setting up the application and CUDA environments](docs/MILESTONE_E.md). LangChain retrieves six chunks from this README and the reproduction guide. Gemini drafts an answer. A single SmolLM3 worker checks each candidate against the retrieved evidence. LangGraph releases only approved answers and distinguishes rejections from verification errors.
 
 On a small development stress test, the verifier caught only **2 of 5** deliberately unsupported claims. The held-out RAGTruth scores above describe a different population and task setting.
+
+Retrieval uses `README.md` and `docs/REPRODUCIBILITY.md`. Edits to either can change rankings and verifier input lengths. The published retrieval scores describe the earlier corpus.
 
 ## Repository contents
 

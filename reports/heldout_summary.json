@@ -1,0 +1,20 @@
+{
+  "scope": "Frozen RAGTruth QA test, all quality categories. Rates are fractions. Invalid outputs count as errors.",
+  "source": "results/milestone_d/heldout_test/final_comparison/final_test_comparison.json",
+  "answers": 900,
+  "source_groups": 150,
+  "base4bit": {
+    "macro_f1": 0.5336,
+    "accuracy": 0.763333,
+    "unsupported_precision": 0.264706,
+    "unsupported_recall": 0.16875,
+    "invalid_predictions": 5
+  },
+  "adapter": {
+    "macro_f1": 0.8292,
+    "accuracy": 0.898889,
+    "unsupported_precision": 0.709091,
+    "unsupported_recall": 0.73125,
+    "invalid_predictions": 0
+  }
+}
