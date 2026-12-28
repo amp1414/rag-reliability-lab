@@ -1,0 +1,34 @@
+{
+  "scope": "Historical development diagnostics on project documentation. Corpus edits may change retrieval and token counts. No independent test or production reliability estimate.",
+  "source_directory": "results/milestone_e/",
+  "units": "Rates are fractions. Wall times are seconds.",
+  "retrieval_benchmark_v1_report.json": {
+    "questions": 24,
+    "anchor_hit_at_1": 0.291667,
+    "anchor_hit_at_3": 0.666667,
+    "anchor_hit_at_6": 0.833333
+  },
+  "verifier_pilot_v1_report.json": {
+    "cases": 12,
+    "correct": 10,
+    "accuracy": 0.833333
+  },
+  "e2e_gemini_pairs_v1.json": {
+    "candidates": 8,
+    "returned": 8
+  },
+  "e2e_matched_stress_v1_report.json": {
+    "n_completed": 10,
+    "n_correct": 7,
+    "accuracy": 0.7,
+    "unsupported_recall": 0.4,
+    "unsupported_released": 3
+  },
+  "worker_parity_v1_report.json": {
+    "count": 10,
+    "label_parity_count": 10,
+    "token_parity_count": 10,
+    "original_total_wall_seconds_sum": 158.297,
+    "worker_total_wall_seconds": 37.01
+  }
+}
